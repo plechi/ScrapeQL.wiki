@@ -29,7 +29,7 @@ Name      | Parameters
 `attr()`  | selector or variable, string
 
 ```sql
-`attr('selector',"href")`
+attr('selector',"href")
 ```
 
 ###`date()`
