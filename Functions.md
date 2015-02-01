@@ -41,6 +41,9 @@ Name     | Parameters
 ---------|------------
 `date()` | selector or variable, string inputFormat [, string outputFormat]
 
+```sql
+date('selector',"yyyy-MM-ss")
+```
 
 ##Custom Functions
 
