@@ -2,11 +2,11 @@
 
 ##Built in functions
 
-Name    | Description
---------|------------
-`concat()` | Concats 2 or more elements 
-`attr()`   | Gets the attribute value of the given attribute name
-`date()`   | Converts a date value to a different format.
+Name                  | Description
+----------------------|------------
+[`concat()`](#concat) | Concats 2 or more elements
+[`attr()`](#attr)     | Gets the attribute value of the given attribute name
+[`date()`](#date)     | Converts a date value to a different format.
 
 ###`concat()`
 
