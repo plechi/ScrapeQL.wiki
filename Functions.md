@@ -2,11 +2,45 @@
 
 ##Built in functions
 
-Name    | Parameters | Description | Example
---------|------------|-----------|---------
-`concat()` | any, any[ ,...] | Concats 2 or more elements | concat(variable, "String", attr('selector',"href")
-`attr()`  | selector or variable, string | Gets the attribute value of the given attribute name | `attr('selector',"href")`
-`date()` | selector or variable, string inputFormat [, string outputFormat] | Takes the input, formats it with the given input format and formats it either with "yyyy-MM-dd HH:mm:ss" or a given output format | `date('selector',"yyyy-MM-ss")`
+Name    | Description
+--------|------------
+`concat()` | Concats 2 or more elements 
+`attr()`   | Gets the attribute value of the given attribute name
+`date()`   | Converts a date value to a different format.
+
+###`concat()`
+
+Concats 2 or more elements
+
+Name       | Parameters
+-----------|------------
+`concat()` | any, any[ ,...]
+
+```sql
+concat(variable, "String", attr('selector',"href")
+```
+
+###`attr()`
+
+Gets the attribute value of the given attribute name 
+
+Name      | Parameters
+----------|------------
+`attr()`  | selector or variable, string
+
+```sql
+`attr('selector',"href")`
+```
+
+###`date()`
+Takes the input, formats it with the given input format and formats it either with `yyyy-MM-dd HH:mm:ss` or a given output format.
+
+For formatting options see <http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html>.
+
+Name     | Parameters
+---------|------------
+`date()` | selector or variable, string inputFormat [, string outputFormat]
+
 
 ##Custom Functions
 
