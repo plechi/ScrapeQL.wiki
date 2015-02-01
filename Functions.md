@@ -2,6 +2,12 @@
 
 ##Built in functions
 
+Name    | Parameters | Description | Example
+--------|------------|-----------|---------
+`concat()` | any, any[ ,...] | Concats 2 or more elements | concat(variable, "String", attr('selector',"href")
+`attr()`  | selector or variable, string | Gets the attribute value of the given attribute name | `attr('selector',"href")`
+`date()` | selector or variable, string inputFormat [, string outputFormat] | Takes the input, formats it with the given input format and formats it either with "yyyy-MM-dd HH:mm:ss" or a given output format | `date('selector',"yyyy-MM-ss")`
+
 ##Custom Functions
 
 To write custom functions you have to complete following steps:
