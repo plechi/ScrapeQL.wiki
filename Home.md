@@ -2,8 +2,8 @@
 
 User Guides
 
- - [Query Language Reference](language_reference)
- - [Functions](functions)
- - [Use with CLI](usage_cli)
- - [Use in Java](usage_java)
+ - [Query Language Reference](Query-Language-Reference)
+ - [Functions](Functions)
+ - [Use with CLI](ScrapeQL-Command-Line-Interface)
+ - [Use in Java](ScrapeQL-Java)
 
