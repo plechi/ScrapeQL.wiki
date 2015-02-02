@@ -5,7 +5,12 @@ Create an `wikipedia.scrql` file with following content:
 LOAD "http://en.wikipedia.org/wiki/Java_(programming_language)";
 
 SELECT 'table.infobox.vevent' AS info_table_element FROM root;
-SELECT EVERY 'th' AS info, 'td' AS description IN 'tr:has(th[scope=row])' FROM info_table_element INTO info_table;
+SELECT EVERY 
+   'th' AS info, 
+   'td' AS description 
+   IN 'tr:has(th[scope=row])' 
+   FROM info_table_element 
+   INTO info_table;
 
 OUTPUT info_table;
 OUTPUT headline;
