@@ -7,6 +7,9 @@ A ScrapeQL query usually consists of these three segments:
 Every statement must end with a semicolon `;`.
 
 ##Expression
+
+Expressions are the basic elements of every `SELECT` statement.
+
 Expression   | Description
 -------------|------------
 `'selector'` | Selector Expression. See <http://jsoup.org/cookbook/extracting-data/selector-syntax> for possible Selectors
@@ -14,6 +17,13 @@ Expression   | Description
 `variable`   | Previously defined variable
 `root`       | Variable with points to the root element. Same as `':root'`
 `function()` | Call a function. See [Functions](Functions) for details.
+
+###Alias
+
+You can define an alias by prepending a `AS` statement after the expression.
+If you want to reuse expressions, you must provide the `AS` statement. 
+
+Example: `'selector' AS variable_name`
 
 ## `LOAD` statement
 
