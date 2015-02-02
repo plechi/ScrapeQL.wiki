@@ -4,7 +4,7 @@ A ScrapeQL query usually consists of these three segments:
  - at least one `SELECT` statement
  - at least one `OUTOUT` statement
 
-Every statement must end with a semicolon (;).
+Every statement must end with a semicolon `;`.
 
 ##Expression
 Expression   | Description
