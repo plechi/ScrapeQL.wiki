@@ -33,13 +33,13 @@ attr('selector',"href")
 ```
 
 ###`date()`
-Takes the input, formats it with the given input format and formats it either with `yyyy-MM-dd HH:mm:ss` or a given output format.
+Takes the input, formats it with the given input format or with `yyyy-MM-dd HH:mm:ss` and then prints it in Milliseconds since 01-01-1970
 
 For formatting options see <http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html>.
 
 Name     | Parameters
 ---------|------------
-`date()` | selector or variable, string inputFormat [, string outputFormat]
+`date()` | selector or variable, string inputFormat
 
 ```sql
 date('selector',"yyyy-MM-ss")
