@@ -1,90 +1,33 @@
 #Functions
 
-##Built in functions
+##Common functions
 
 Name                  | Description
 ----------------------|------------
-[`concat()`](#concat) | Concats 2 or more elements
-[`attr()`](#attr)     | Gets the attribute value of the given attribute name
-[`date()`](#date)     | Converts a date value to a different format.
+`url(value:STRING):STRING`| Loads the text from the given URL.
+`concat(value1:ANY, value2:ANY,...valueN:ANY):STRONG`  | Concats all the given Elements. If they are not a `STRING`, they will be converted
 
-###`concat()`
+##String functions
 
-Concats 2 or more elements
+Name                  | Description
+----------------------|------------
+`lower(value:STRING):STRING` | Converts the given `STRING` to lower case.
+`upper(value:STRING):STRING` | Converts the given `STRING` to upper case.
+`regex_replace(input:STRING, regex:STRING, replacement:STRING):STRING` | Replaces all occurrences of `regex` in `input` with `replacement`. See the [Javadoc of replaceAll()](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#replaceAll-java.lang.String-java.lang.String-) for more infos.
+`str_contains(input:STRING, contains:STRING):BOOLEAN` | Returns `TRUE` if `input` contains `contains`.
+`str_length(input:STRING):NUMBER` | Returns the length of `input`.
+`str_trim(input:STRING):STRING` | Trims whitespace at the front and/or end or `input`.
 
-Name       | Parameters
------------|------------
-`concat()` | any, any[ ,...]
+##Date functions
 
-```sql
-concat(variable, "String", attr('selector',"href")
-```
+Name                  | Description
+----------------------|------------
+`date_format(date:STRING, format:STRING):NUMBER` | Returns the time since 1970-01-01 in milliseconds for the given date and the given format. See the [Javadoc](http://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for more infos.
 
-###`attr()`
+##HTML functions
 
-Gets the attribute value of the given attribute name 
-
-Name      | Parameters
-----------|------------
-`attr()`  | selector or variable, string
-
-```sql
-attr('selector',"href")
-```
-
-###`date()`
-Takes the input, formats it with the given input format or with `yyyy-MM-dd HH:mm:ss` and then prints it in Milliseconds since 01-01-1970
-
-For formatting options see <http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html>.
-
-Name     | Parameters
----------|------------
-`date()` | selector or variable, string inputFormat
-
-```sql
-date('selector',"yyyy-MM-ss")
-```
-
-##Custom Functions
-
-To write custom functions you have to complete following steps:
-
- 1. Create a class which implements <br>
-    `at.plechinger.scrapeql.query.functions.FunctionDefinition`
- 2. Register an Instance of the created class with <br>
-    `FunctionRepository.repository().define(instanceOfYourClass)`
-
-
-**Example Concat function**
-```java
-class ConcatFunction implements FunctionDefinition {
-
-    private static final String NAME = "concat";
-
-    @Override
-    public Variable execute(QueryContext context, List<Variable> parameters, Element baseElement) {
-        Preconditions.checkArgument(
-            parameters.size() > 1, 
-            "concat(): must have at least 2 arguments, only has %d", parameters.size()
-        );
-
-        StringBuilder builder = new StringBuilder();
-
-        for (Variable var : parameters) {
-            if(var instanceof RootAwareVariable){
-                ((RootAwareVariable) var).setRoot(baseElement);
-            }
-            var.execute(context);
-            builder.append(var.getValue());
-        }
-
-        return new StringVariable(builder.toString());
-    }
-
-    @Override
-    public String getName() {
-        return NAME;
-    }
-
-}
-```
+Name                  | Description
+----------------------|------------
+`load_html(html:STRING):ELEMENT` | Parses the String `html` as HTML and returns the root Element of the DOM.
+`tag_text(element:ELEMENT):STRING` | Returns the text of the tag and all children tags of `element`
+`attr(element:ELEMENT, attribute:STRING):STRING` | Returns the attribute with the name `attribute` of the element `element`
