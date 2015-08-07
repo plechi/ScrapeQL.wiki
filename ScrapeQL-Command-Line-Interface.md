@@ -1,3 +1,5 @@
+**There is no CLI for v0.2 yet.**
+
 ScrapeQL provides a simple CLI interface.
 
 Create an `wikipedia.scrql` file with following content:
